@@ -51,6 +51,7 @@ import {
   ComputedRef
 } from 'vue';
 import { useRouter } from 'vue-router';
+import { useQuasar } from 'quasar';
 import { useStore } from 'src/store';
 import authApi from 'src/api/auth-api';
 
@@ -61,6 +62,7 @@ export default defineComponent({
   setup(props) {
     const store = useStore();
     const router = useRouter();
+    const $q = useQuasar();
     const forSignup: Ref<boolean> = toRef(props, 'forSignup');
     const firstName: Ref<string> = ref('');
     const email: Ref<string> = ref('');
@@ -82,7 +84,12 @@ export default defineComponent({
           void store.dispatch('user/setUser', user)
           void router.push('/admin')
         }
-      )
+      ).catch((err: { message?: string }) => {
+        $q.notify({
+          type: 'negative',
+          message: err?.message || 'Login failed. Please try again.'
+        })
+      })
     }
 
     const handleSignup = () => {
