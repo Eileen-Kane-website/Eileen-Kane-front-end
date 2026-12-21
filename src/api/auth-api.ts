@@ -46,7 +46,7 @@ const postSignup = async(user: NewUser) => {
 }
 
 const getVerify = async (token: string) => {
- return await fetch(`${process.env.API_URL}/auth/verify`, {
+ return await fetch(`${process.env.API_URL}/auth/verify?client=eskart`, {
    credentials: 'include',
    headers: {
      'Authorization': `Bearer ${token}`
